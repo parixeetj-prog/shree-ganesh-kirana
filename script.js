@@ -191,7 +191,41 @@ document.getElementById("sendWhatsAppBtn").addEventListener("click", () => {
   const name = document.getElementById("custName").value.trim() || "Customer";
   const address = custAddressInput.value.trim() || "Confirm on chat";
 
-  let message = `Namaste Shree Ganesh Kirana & General Store,%0A`;
+  // Sabse best tarika (poora message encode karke bhejein):
+document.getElementById("sendWhatsAppBtn").addEventListener("click", () => {
+  const entries = Object.entries(cart);
+  if (entries.length === 0) {
+    alert("Pehle cart mein kam se kam 1 item add karein.");
+    return;
+  }
+
+  const name = document.getElementById("custName").value.trim() || "Customer";
+  const address = custAddressInput.value.trim() || "Confirm on chat";
+
+  let message = `Namaste Shree Ganesh Kirana & General Store,\n`;
+  message += `Mera naya order hai:\n\n`;
+
+  let total = 0;
+  entries.forEach(([id, qty], index) => {
+    const product = PRODUCTS.find(p => p.id === Number(id));
+    const lineTotal = product.price * qty;
+    total += lineTotal;
+    message += `${index + 1}. ${product.name} (${product.weight}) x ${qty} = ₹${lineTotal}\n`;
+  });
+
+  message += `\nTotal Bill: ₹${total}\n`;
+  message += `Naam: ${name}\n`;
+
+  if (orderType === "Shop Pickup") {
+    message += `Mode: Shop Pickup (Main shop par aakar lunga, please pack karke ready rakhein)`;
+  } else {
+    message += `Mode: Home Delivery\n`;
+    message += `Address: ${address}`;
+  }
+
+  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  window.open(url, "_blank");
+});
   message += `Mera naya order hai:%0A%0A`;
 
   let total = 0;
@@ -290,5 +324,10 @@ document.getElementById("resetItemsBtn").addEventListener("click", () => {
   cart = {};
   saveProducts();
   renderAdminList();
+  updateUI();
+});
+// Page khulte hi saare items load karne ke liye
+document.addEventListener("DOMContentLoaded", () => {
+  activeCategory = "All";
   updateUI();
 });
