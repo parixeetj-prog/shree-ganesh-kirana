@@ -264,7 +264,13 @@ function closeAdmin() {
   adminOverlay.classList.remove("show");
 }
 
-document.getElementById("openAdminBtn").addEventListener("click", openAdmin);
+// Secret URL se Admin kholein: ?admin=true
+const urlParams = new URLSearchParams(window.location.search);
+if (urlParams.get("admin") === "true") {
+  document.addEventListener("DOMContentLoaded", () => {
+    openAdmin();
+  });
+}
 document.getElementById("closeAdminBtn").addEventListener("click", closeAdmin);
 adminOverlay.addEventListener("click", closeAdmin);
 
