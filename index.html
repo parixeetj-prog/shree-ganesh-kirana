@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shree Ganesh Kirana & General Store</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+ </head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-bar">
+    🚚 2 km ke andar <strong>FREE Home Delivery</strong> • 30 min mein ghar par • UPI & Cash Available
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="logo-box">🛒</div>
+        <div>
+          <h1>Shree Ganesh Kirana</h1>
+          <p>&amp; General Store</p>
+        </div>
+        
+      </div>
+
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" id="searchInput" placeholder="Search atta, oil, dal, soap..." />
+      </div>
+
+      <div class="header-actions">
+        <button class="btn-admin-mini" id="openAdminBtn">⚙️ Admin</button>
+        <a href="tel:+919898308107" class="btn-call-mini">📞 Call</a>
+        <button class="cart-trigger" id="openCartBtn">
+          🛍️ Cart <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="hero-badge">⚡ Fast Local Delivery • 8 AM - 9 PM</span>
+        <h2>Aapke ghar ka bharosemand ration, ab seedha <span>WhatsApp</span> par</h2>
+        <p>Taaza atta, dal, cooking oil, masale aur daily grocery — bina line mein lage sirf 30 minute mein ghar mangwayein.</p>
+        <div class="hero-btns">
+          <a href="#products" class="btn btn-primary">🛒 Shop Now</a>
+          <a href="https://wa.me/919898308107?text=Namaste%20Shree%20Ganesh%20Kirana%2C%20mujhe%20ration%20order%20karna%20hai." target="_blank" class="btn btn-whatsapp">💬 WhatsApp List Bhejein</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>30 Min</strong><span>Delivery Time</span></div>
+          <div><strong>500+</strong><span>Daily Items</span></div>
+          <div><strong>100%</strong><span>Fresh Quality</span></div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="offer-tag">TODAY'S COMBO</div>
+        <h3>Monthly Family Ration Pack</h3>
+        <p>5 kg Atta • 1L Oil • 1 kg Toor Dal • 1 kg Sugar • 250g Tea</p>
+        <div class="combo-price">
+          <span class="new-price">₹649</span>
+          <span class="old-price">₹720</span>
+        </div>
+        <button class="btn btn-primary full-width" onclick="addToCart(101)">+ Add Combo to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories Filter -->
+  <section class="section" id="products">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Shop by Category</h2>
+          <p>Pasand ka samaan chunein aur cart mein jodein</p>
+        </div>
+      </div>
+
+      <div class="category-pills" id="categoryPills">
+        <button class="pill active" data-category="All">All Items</button>
+        <button class="pill" data-category="Atta & Grains">🌾 Atta &amp; Grains</button>
+        <button class="pill" data-category="Cooking Oil">🛢️ Cooking Oil</button>
+        <button class="pill" data-category="Spices">🌶️ Spices</button>
+        <button class="pill" data-category="Dairy & Bread">🥛 Dairy &amp; Bread</button>
+        <button class="pill" data-category="Snacks & Biscuits">🍪 Snacks &amp; Biscuits</button>
+        <button class="pill" data-category="Cleaning Items">🧼 Cleaning Items</button>
+      </div>
+
+      <!-- Product Grid (Rendered by JS) -->
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+  </section>
+
+  <!-- How to Order -->
+  <section class="section bg-soft">
+    <div class="container">
+      <div class="section-head center">
+        <h2>Sirf 3 Aasaan Steps mein Order</h2>
+        <p>Na app download karne ki zaroorat, na koi jhanjhat</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Cart banayein ya List bhejein</h3>
+          <p>Website par items add karein ya parchi ki photo seedha WhatsApp par bhej dein.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Bill confirm karein</h3>
+          <p>Total bill aapko WhatsApp par mil jayega. UPI ya Cash on Delivery dono available hain.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>30 Min mein Delivery</h3>
+          <p>2 km ke andar free home delivery — taaza samaan seedha aapke darwaze par.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer / Shop Details -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>Shree Ganesh Kirana &amp; General Store</h3>
+        <p>Aapke ghar ka bharosemand ration, ab seedha WhatsApp par. Rozana subah taaza stock.</p>
+        <div class="footer-badge">🚚 Free Delivery within 2 km</div>
+      </div>
+      <div>
+        <h4>Shop Details</h4>
+        <p>📍 Main Bazar Road, Near Bus Stand (Demo Address)</p>
+        <p>⏰ Timing: Rozana 8:00 AM - 9:00 PM</p>
+        <p>📞 Phone: +91 98765 43210</p>
+      </div>
+      <div>
+        <h4>Quick Actions</h4>
+        <div class="footer-btns">
+          <a href="https://maps.google.com/?q=Godhra+Gujarat" target="_blank" class="btn btn-outline-light">🗺️ Google Maps Location</a>
+          <a href="https://wa.me/919898308107" target="_blank" class="btn btn-whatsapp">💬 Chat on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Shree Ganesh Kirana &amp; General Store • Demo Portfolio Website
+    </div>
+  </footer>
+
+  <!-- Slide-out Cart Drawer -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3>🛒 Your Order Cart</h3>
+      <button class="close-btn" id="closeCartBtn">✕</button>
+    </div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <div class="cart-footer">
+      <!-- Delivery ya Shop Pickup Toggle -->
+      <div class="order-type-toggle">
+        <button type="button" class="type-btn active" id="deliveryBtn">🚚 Home Delivery</button>
+        <button type="button" class="type-btn" id="pickupBtn">🏪 Shop Pickup</button>
+      </div>
+      <div class="customer-fields">
+        <input type="text" id="custName" placeholder="Aapka Naam (Optional)" />
+        <input type="text" id="custAddress" placeholder="Delivery Address / Area" />
+      </div>
+      <div class="bill-row">
+        <span>Delivery Charge</span>
+        <span class="free-text">FREE (2 km)</span>
+      </div>
+      <div class="bill-row total">
+        <span>Total Bill</span>
+        <span id="cartTotal">₹0</span>
+      </div>
+      <button class="btn btn-whatsapp full-width" id="sendWhatsAppBtn">
+        💬 Send Order on WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/919898308107?text=Namaste%20Shree%20Ganesh%20Kirana%2C%20mujhe%20ek%20order%20karna%20hai." target="_blank" class="float-wa" title="Order on WhatsApp">
+    💬
+  </a>
+<!-- Admin Panel Modal (Add / Delete Items) -->
+  <div class="admin-overlay" id="adminOverlay"></div>
+  <div class="admin-modal" id="adminModal">
+    <div class="cart-header">
+      <h3>⚙️ Manage Store Items</h3>
+      <button class="close-btn" id="closeAdminBtn">✕</button>
+    </div>
+
+    <div class="admin-body">
+      <form id="addProductForm" class="admin-form">
+        <h4>Naya Item Add Karein</h4>
+        <input type="text" id="prodName" placeholder="Item Name (e.g. Pure Sugar)" required />
+        <div class="form-row">
+          <input type="text" id="prodWeight" placeholder="Weight (e.g. 1 kg)" required />
+          <input type="number" id="prodPrice" placeholder="Price (₹)" min="1" required />
+        </div>
+        <div class="form-row">
+          <select id="prodCategory">
+            <option value="Atta & Grains">Atta &amp; Grains</option>
+            <option value="Cooking Oil">Cooking Oil</option>
+            <option value="Spices">Spices</option>
+            <option value="Dairy & Bread">Dairy &amp; Bread</option>
+            <option value="Snacks & Biscuits">Snacks &amp; Biscuits</option>
+            <option value="Cleaning Items">Cleaning Items</option>
+          </select>
+          <input type="text" id="prodEmoji" placeholder="Emoji (e.g. 🍚)" value="🛒" maxlength="2" />
+        </div>
+        <button type="submit" class="btn btn-primary full-width">+ Add Item to Store</button>
+      </form>
+
+      <div class="admin-list-wrap">
+        <div class="admin-list-head">
+          <h4>Store Items (<span id="adminTotalCount">0</span>)</h4>
+          <button type="button" class="reset-btn" id="resetItemsBtn">Reset Demo</button>
+        </div>
+        <div id="adminItemsList" class="admin-items-list"></div>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+  </body>
+</html>
